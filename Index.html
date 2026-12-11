@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Mini Roblox</title>
+<style>
+body {
+  margin: 0;
+  background: #171923;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+header {
+  background: #292d3e;
+  padding: 20px;
+}
+h1 { color: #00e5ff; }
+button {
+  background: #00bcd4;
+  border: none;
+  padding: 14px;
+  margin: 6px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+#game {
+  width: 90%;
+  height: 300px;
+  margin: 15px auto;
+  background: linear-gradient(#72c9ff 70%, #398c36 70%);
+  border: 3px solid white;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+#player {
+  position: absolute;
+  bottom: 30%;
+  left: 45%;
+  font-size: 40px;
+}
+#status { color: #00e5ff; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>MI MINI ROBLOX</h1>
+<p>¡Mi propio mundo de aventuras!</p>
+</header>
+
+<h2>🎮 Mi juego</h2>
+
+<div id="game">
+  <div id="player">🧍</div>
+</div>
+
+<p id="status">¡Bienvenido al juego!</p>
+
+<button onclick="move(-20)">⬅️</button>
+<button onclick="move(20)">➡️</button>
+<button onclick="jump()">⬆️ SALTAR</button>
+
+<script>
+let x = 45;
+
+function move(amount) {
+  x = Math.max(0, Math.min(90, x + amount));
+  document.getElementById("player").style.left = x + "%";
+}
+
+function jump() {
+  const player = document.getElementById("player");
+  player.style.bottom = "60%";
+
+  setTimeout(() => {
+    player.style.bottom = "30%";
+  }, 500);
+}
+
+</script>
+</body>
+</html>
